@@ -15,11 +15,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 version: 2
-
 before:
   hooks:
     - go mod tidy
-
 builds:
   - main: ./cmd/kortex-cli
     binary: kortex-cli
@@ -35,7 +33,6 @@ builds:
     goarch:
       - amd64
       - arm64
-
 archives:
   - formats: tar.gz
     name_template: >-
@@ -43,7 +40,6 @@ archives:
     format_overrides:
       - goos: windows
         formats: zip
-
 changelog:
   sort: asc
   filters:
@@ -52,8 +48,9 @@ changelog:
       - "^test:"
       - "^ci:"
       - "^chore:"
-
+  disable: true
 release:
   github:
     owner: kortex-hub
-    name: kortex-cli
+    name: kortex-cli-prereleases
+  prerelease: auto
