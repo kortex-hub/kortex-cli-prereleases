@@ -1,2 +1,2 @@
-# kortex-cli-prereleases
-contains pre-releases of kortex-cli
+# kdn-prereleases
+It contains pre-releases of the CLI kdn
