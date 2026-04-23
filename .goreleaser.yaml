@@ -15,11 +15,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 version: 2
-
 before:
   hooks:
     - go mod tidy
-
 builds:
   - main: ./cmd/kdn
     binary: kdn
@@ -35,7 +33,6 @@ builds:
     goarch:
       - amd64
       - arm64
-
 notarize:
   macos:
     - enabled: '{{ isEnvSet "MACOS_SIGN_P12" }}'
@@ -48,7 +45,6 @@ notarize:
         key: "{{.Env.MACOS_NOTARY_KEY}}"
         wait: true
         timeout: 20m
-
 archives:
   - formats: tar.gz
     name_template: >-
@@ -56,7 +52,6 @@ archives:
     format_overrides:
       - goos: windows
         formats: zip
-
 changelog:
   sort: asc
   filters:
@@ -65,11 +60,11 @@ changelog:
       - "^test:"
       - "^ci:"
       - "^chore:"
-
+  disable: true
 checksum:
   disable: true
-
 release:
   github:
     owner: openkaiden
-    name: kdn
+    name: kdn-prereleases
+  prerelease: auto
